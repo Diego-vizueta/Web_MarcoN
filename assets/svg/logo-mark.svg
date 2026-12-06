@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Najera Construction Services Inc">
+  <!-- Isotipo: techo a dos aguas (ámbar) sobre una N hecha con tablas verticales -->
+  <rect width="64" height="64" rx="14" fill="#1B3B2B"/>
+  <path d="M11 29 32 12l21 17" fill="none" stroke="#C25934" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 52V33l24 19V33" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>

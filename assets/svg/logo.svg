@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 266 64" role="img" aria-label="Najera Inc. Services Constructions">
+  <!-- Logotipo horizontal -->
+  <rect width="64" height="64" rx="14" fill="#1B3B2B"/>
+  <path d="M11 29 32 12l21 17" fill="none" stroke="#C25934" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 52V33l24 19V33" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="square"/>
+  <g transform="translate(80 7)">
+  <text x="0" y="30" font-family="Plus Jakarta Sans, Montserrat, Arial, sans-serif" font-weight="800" font-size="34" letter-spacing="3" fill="#1B3B2B">NAJERA<tspan dx="4" font-size="13" font-weight="700" letter-spacing="1" fill="#4B5851">INC.</tspan></text>
+  <text x="1" y="50" font-family="Plus Jakarta Sans, Montserrat, Arial, sans-serif" font-weight="700" font-size="9.6" textLength="183" lengthAdjust="spacingAndGlyphs" fill="#C25934">SERVICES CONSTRUCTIONS</text>
+  </g>
+</svg>

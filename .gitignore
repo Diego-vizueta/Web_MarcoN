@@ -1,0 +1,13 @@
+# Nunca subir a GitHub (el repositorio puede ser público aunque la web no los muestre)
+_privado/
+_originales/
+
+# Solo para probar en local
+_herramientas/
+
+# Basura del sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.playwright-mcp/
