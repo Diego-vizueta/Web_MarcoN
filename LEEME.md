@@ -34,7 +34,7 @@ Están en `:root` al inicio del CSS de `index.html` (los nombres de variable `--
 ## Datos que se cambian en un solo lugar
 En `index.html`, buscar `CONFIG`:
 - `email`: hoy es un ejemplo (`contacto@najeraconstruction.com`) y **no se muestra en la web**. Cuando Marco tenga un correo real, ponerlo aquí, volver a añadir la tarjeta de correo en Contacto y la fila "Email" en Empresa, y añadirlo a los datos estructurados (`application/ld+json`) del `<head>`.
-- **Información mínima a propósito:** la web no publica la dirección de la calle (solo "Lowell, MA"), ni el tipo de entidad, ni el correo provisional. El formulario pide solo nombre, teléfono, servicio y detalles. Si Marco tiene número de registro **HIC** de Massachusetts, conviene añadirlo en Empresa y en el pie de página.
+- **Información mínima a propósito:** la web no publica la dirección de la calle (solo "Massachusetts y New Hampshire"), ni el tipo de entidad, ni el correo provisional. El formulario pide solo nombre, teléfono, servicio y detalles. Si Marco tiene número de registro **HIC** de Massachusetts, conviene añadirlo en Empresa y en el pie de página.
 - `whatsapp` / `phone`: +1 978-726-2056.
 
 ## Idioma
@@ -57,11 +57,11 @@ Se agregaron para explicar mejor los servicios y posicionar la web. Si alguno no
 - Pintura interior: resane de drywall, cocinas, baños y escaleras.
 - Techos: tejas nuevas (shingles) y reparaciones de techo.
 - Remoción de nieve: estacionamientos y propiedades pequeñas.
-- Zona de servicio: Dracut, Chelmsford, Tewksbury, Billerica, Westford, Tyngsborough, Methuen, Lawrence, Andover
-  (también en los datos para Google del `<head>`, `areaServed`).
+- Zona de servicio: **Massachusetts y New Hampshire** (sin ciudad ni pueblos concretos). Está en los textos
+  (diccionario `T`), en la sección "Zona de servicio" y en los datos para Google del `<head>` (`areaServed`).
 
 ## SEO
-- Título y descripción con palabras clave (pintor, techos, nieve, Lowell MA, Merrimack Valley), en EN y ES.
+- Título y descripción con palabras clave (pintor, techos, nieve, Massachusetts, New Hampshire), en EN y ES.
 - Los textos en inglés están escritos directamente en el HTML, así Google los lee aunque no ejecute JavaScript.
 - Datos estructurados: HousePainter + RoofingContractor con servicios y ciudades, y FAQPage con las preguntas frecuentes.
 - Texto alternativo en todas las fotos.
