@@ -435,8 +435,14 @@ p { margin: 0; text-wrap: pretty; }
 .hero-trust svg { width: 18px; height: 18px; color: var(--accent-lt); }
 .split-line { overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
 @media (max-width: 720px) {
-  .hero::before { background: linear-gradient(0deg, rgba(27, 59, 43, .97) 0%, rgba(27, 59, 43, .82) 45%, rgba(27, 59, 43, .35) 75%, rgba(27, 59, 43, .5) 100%); }
+  /* En el teléfono el texto ocupa casi toda la foto: velo verde parejo y fuerte para que todo se lea */
+  .hero::before { background: linear-gradient(0deg, rgba(20, 44, 32, .96) 0%, rgba(20, 44, 32, .9) 40%, rgba(20, 44, 32, .8) 70%, rgba(20, 44, 32, .72) 100%); }
   .hero-media img { object-position: 72% 30%; }
+  .hero .eyebrow { color: #F4C2A8; }
+  .hero h1, .hero .eyebrow, .hero-lead { text-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 2px 14px rgba(0, 0, 0, .4); }
+  .rot { color: #F0A483; }
+  .rot-pre { color: #CDE3D3; }
+  .hero-lead { color: #F4F5F3; }
   .hero-cta .btn { flex: 1 1 100%; }
   .eyebrow { letter-spacing: .1em; font-size: .74rem; }
 }
@@ -1476,19 +1482,7 @@ var lang = 'en';
 var splits = [], rotIndex = 0, lbIndex = -1;   /* estado compartido */
 var t = function (k) { return (T[lang] && T[lang][k]) || T.en[k] || k; };
 
-/* ---------- 3. Idioma: elección guardada → país por IP → navegador / zona horaria ---------- */
-var HISPANIC = ['ES','MX','GT','HN','SV','NI','CR','PA','CU','DO','PR','CO','VE','EC','PE','BO','CL','AR','PY','UY','GQ'];
-var HISPANIC_TZ = /^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ojinaga|Hermosillo|Mazatlan|Bahia_Banderas|Tijuana|Guatemala|Tegucigalpa|El_Salvador|Managua|Costa_Rica|Panama|Havana|Santo_Domingo|Puerto_Rico|Bogota|Caracas|Guayaquil|Lima|La_Paz|Santiago|Punta_Arenas|Argentina\/.+|Buenos_Aires|Asuncion|Montevideo)$|^Europe\/Madrid$|^Atlantic\/Canary$|^Pacific\/Galapagos$/;
-var saved = null;
-try { saved = localStorage.getItem('nj-lang'); } catch (e) {}
-var browserEs = (navigator.languages || [navigator.language || '']).some(function (l) { return /^es\b/i.test(l); });
-var tzEs = false;
-try { tzEs = HISPANIC_TZ.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (e) {}
-
-function guess(country) {
-  if (country) return (HISPANIC.indexOf(country) > -1 || browserEs) ? 'es' : 'en';
-  return (browserEs || tzEs) ? 'es' : 'en';
-}
+/* ---------- 3. Idioma: siempre abre en inglés; el visitante cambia a español con el botón ES ---------- */
 
 function applyLang(next, animate) {
   if (!T[next]) next = 'en';
@@ -1514,33 +1508,11 @@ function applyLang(next, animate) {
 }
 
 $$('.lang button').forEach(function (b) {
-  b.addEventListener('click', function () {
-    try { localStorage.setItem('nj-lang', b.dataset.lang); } catch (e) {}
-    saved = b.dataset.lang;
-    applyLang(b.dataset.lang, true);
-  });
+  b.addEventListener('click', function () { applyLang(b.dataset.lang, true); });
 });
 
-/* Idioma inicial sin esperar a la red; luego se confirma por IP (máx. 2,5 s) */
-applyLang(saved || guess(null), false);
-/* Dos servicios gratuitos por si uno falla o limita peticiones; nunca bloquea la página */
-function getJSON(url, ms) {
-  var ctrl = ("AbortController" in window) ? new AbortController() : null;
-  var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms);
-  return fetch(url, ctrl ? { signal: ctrl.signal } : {})
-    .then(function (r) { clearTimeout(timer); if (!r.ok) throw new Error(r.status); return r.json(); });
-}
-if (!saved) {
-  getJSON("https://ipwho.is/?fields=country_code,success", 2500)
-    .then(function (d) { if (!d || d.success === false || !d.country_code) throw new Error("ipwho"); return d.country_code; })
-    .catch(function () { return getJSON("https://ipapi.co/json/", 2500).then(function (d) { return d && d.country_code; }); })
-    .then(function (cc) {
-      if (!cc || saved) return;
-      var g = guess(String(cc).toUpperCase());
-      if (g !== lang) applyLang(g, true);
-    })
-    .catch(function () { /* sin red: se queda el idioma del navegador */ });
-}
+try { localStorage.removeItem('nj-lang'); } catch (e) {}   /* borra la elección guardada de versiones anteriores */
+applyLang('en', false);
 
 /* La palabra gigante siempre cabe en una línea, en cualquier idioma */
 function fitPaint() {

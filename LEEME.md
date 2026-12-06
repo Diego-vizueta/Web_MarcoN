@@ -38,10 +38,7 @@ En `index.html`, buscar `CONFIG`:
 - `whatsapp` / `phone`: +1 978-726-2056.
 
 ## Idioma
-1. Si el visitante eligió EN/ES antes, se respeta.
-2. Si no, se consulta el país por IP (ipwho.is y, si falla, ipapi.co; máx. 2,5 s).
-   País hispanohablante o navegador en español → Español. EE. UU. y resto → Inglés.
-3. Sin red: idioma del navegador y zona horaria.
+La página **siempre abre en inglés**. El visitante cambia a español con el botón **ES** de la cabecera (al recargar vuelve a inglés).
 
 ## Al publicar (GitHub Pages)
 Subir solo: `index.html`, `assets/`, `.nojekyll` y `.gitignore`. No subir `_originales/`, `_privado/`, `_herramientas/`.
